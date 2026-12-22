@@ -13,7 +13,7 @@
 antiD=function(expression,...){
 
 
-    tryCatch({
+    #tryCatch({
     #Grab the left- and right- sides of the tilde expression.
     lh=mosaicCore::lhs(expression)
     rh=mosaicCore::rhs(expression)
@@ -29,10 +29,11 @@ antiD=function(expression,...){
 
     x=caracas::symbol(vars[[1]])
 
-   #browser()
+    #browser()
     #Integrate, so easy!
+    #print("This is the special Matt Seiders version of antiD.")
     F=caracas::int(f(x),x);
-
+    #F=f(x) %>% caracas::sympy_func("integrate")
     #Turn into a string.
     Fstr=caracas::as_character(F);
 
@@ -66,13 +67,13 @@ antiD=function(expression,...){
     if (!failed){
       return(G)
     }
-    },
-    error = function(msg){
-      warning("USAFACalc antiD ran into an error:")
-      warning(paste(msg))
-      warning("Falling back to mosaicCalc antiD")
-      return(antiDFromMosaic(expression,...))
-    })
+    #},
+    #error = function(msg){
+    #  warning("USAFACalc antiD ran into an error:")
+    #  warning(paste(msg))
+    #  warning("Falling back to mosaicCalc antiD")
+    #  return(antiDFromMosaic(expression,...))
+    #})
 
 
 }
